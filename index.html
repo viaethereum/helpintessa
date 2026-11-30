@@ -367,6 +367,17 @@
 
   .price-notes p:last-child { margin-bottom: 0; }
 
+  .paypal-note {
+    display: none;
+    font-family: "Steppe", sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    text-align: left;
+    margin: 10px 0 0;
+  }
+
+  html[data-lang="en"] .paypal-note { display: block; }
+
   #request { padding: 24px 0 0; }
 
   .cta {
@@ -409,6 +420,8 @@
   }
 
   .legal p { margin: 0; }
+
+  html[data-lang="en"] .legal { display: none; }
 
   /* Lightbox (site only; hidden in print/PDF) */
   #lightbox {
@@ -746,12 +759,12 @@
           <tbody>
             <tr>
               <td data-i18n="svcNoProduct">Кадр без товара</td>
-              <td>20 € / 1 800 ₽</td>
+              <td data-i18n="priceNoProduct">20 € / 1 800 ₽</td>
               <td data-i18n="termFrom2">от 2 дней</td>
             </tr>
             <tr>
               <td data-i18n="svcWithProduct">Кадр с товаром</td>
-              <td>20–50 € / 1 800–4 500 ₽</td>
+              <td data-i18n="priceWithProduct">20–50 € / 1 800–4 500 ₽</td>
               <td data-i18n="termFrom2">от 2 дней</td>
             </tr>
             <tr>
@@ -765,6 +778,7 @@
           <p data-i18n="priceNote">Ретушь и постобработка входят в стоимость. Работаю только по предоплате в 50%.</p>
           <p data-i18n="revisions">* Правки: один круг бесплатно (фон, свет, модель, поза); второй круг — 10 € / 900 ₽ за кадр; смена всей идеи — новый заказ.</p>
         </div>
+        <p class="paypal-note" data-i18n="paypal">Payment via PayPal is available.</p>
       </div>
     </section>
 
@@ -827,6 +841,8 @@
           svcSeries: "Серия из 10 кадров",
           termFrom2: "от 2 дней",
           termFrom7: "от 7 дней",
+          priceNoProduct: "20 € / 1 800 ₽",
+          priceWithProduct: "20–50 € / 1 800–4 500 ₽",
           priceFrom200: "от 200 € / от 18 000 ₽",
           priceNote: "Ретушь и постобработка входят в стоимость. Работаю только по предоплате в 50%.",
           revisions: "* Правки: один круг бесплатно (фон, свет, модель, поза); второй круг — 10 € / 900 ₽ за кадр; смена всей идеи — новый заказ.",
@@ -871,9 +887,12 @@
           svcSeries: "Series of 10 frames",
           termFrom2: "from 2 days",
           termFrom7: "from 7 days",
-          priceFrom200: "from 200 € / from 18 000 ₽",
+          priceNoProduct: "€20",
+          priceWithProduct: "€20–50",
+          priceFrom200: "from €200",
           priceNote: "Retouching and post-production are included. I only work with a 50% upfront payment.",
-          revisions: "* Revisions: one round free (background, lighting, model, pose); second round — 10 € / 900 ₽ per frame; a complete change of idea is a new order.",
+          revisions: "* Revisions: one round free (background, lighting, model, pose); second round — €10 per frame; a complete change of idea is a new order.",
+          paypal: "Payment via PayPal is available.",
           cta: "To discuss your project, write to me",
           tgChannel: "Telegram channel",
           legalName: "Sole proprietor (NPD): Слесарева Виктория Вадимовна",
