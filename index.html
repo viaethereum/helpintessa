@@ -3,10 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Виктория Слесарева — AI-креатор для брендов. Авторские AI-визуалы: виртуальная съёмка реальных изделий, концепции и серии изображений для рекламы и социальных сетей.">
+<script>
+  (function () {
+    var lang = "ru";
+    try {
+      var saved = localStorage.getItem("helpintessa-lang");
+      if (saved === "en" || saved === "ru") {
+        lang = saved;
+      } else {
+        var nav = (navigator.language || navigator.userLanguage || "").toLowerCase();
+        lang = nav.indexOf("en") === 0 ? "en" : "ru";
+      }
+    } catch (e) {}
+    document.documentElement.lang = lang;
+    document.documentElement.setAttribute("data-lang", lang);
+    if (lang === "en") document.documentElement.classList.add("lang-pending");
+    setTimeout(function () {
+      document.documentElement.classList.remove("lang-pending");
+    }, 1200);
+  })();
+</script>
+<noscript><style>html.lang-pending body { visibility: visible !important; }</style></noscript>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Виктория Слесарева — AI-креатор для брендов</title>
+<title data-i18n="title">Виктория Слесарева — AI-креатор для брендов</title>
 <style>
   @font-face {
     font-family: "Schueler";
@@ -419,7 +441,7 @@
   }
 
   @media screen and (max-width: 760px) {
-    .header-page { padding: 28px 0 24px; }
+    .header-page { padding: 56px 0 24px; }
 
     .header {
       flex-direction: column;
@@ -500,26 +522,87 @@
     #lightbox { display: none !important; }
     .frame-btn { cursor: default; }
   }
+
+  /* Language switcher */
+  html.lang-pending body { visibility: hidden; }
+
+  .lang-switch {
+    position: fixed;
+    top: 16px;
+    right: max(20px, calc(50% - 480px));
+    z-index: 15;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    font-family: "Steppe", sans-serif;
+    font-size: 13px;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 5px 7px;
+    box-shadow: none;
+  }
+
+  .lang-switch button {
+    appearance: none;
+    -webkit-appearance: none;
+    font-family: inherit;
+    font-size: inherit;
+    letter-spacing: inherit;
+    line-height: 1;
+    color: var(--ink);
+    background: transparent;
+    border: 0;
+    margin: 0;
+    padding: 4px 7px;
+    border-radius: 3px;
+    cursor: pointer;
+    opacity: 0.38;
+  }
+
+  .lang-switch button.is-active {
+    opacity: 1;
+    background: var(--accent);
+  }
+
+  .lang-sep {
+    opacity: 0.35;
+    user-select: none;
+  }
+
+  @media print {
+    .lang-switch { display: none !important; }
+  }
 </style>
 </head>
 <body>
 
+  <nav class="lang-switch" aria-label="Язык">
+    <button type="button" data-lang="ru" class="is-active" aria-pressed="true">RU</button>
+    <span class="lang-sep" aria-hidden="true">|</span>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </nav>
+
   <header class="header-page">
     <div class="header">
       <div class="photo-wrap">
-        <img src="author_800.jpg" alt="Виктория Слесарева">
+        <img src="author_800.jpg" alt="Виктория Слесарева" data-i18n-alt="author">
       </div>
       <div class="intro">
-        <h1>Виктория Слесарева</h1>
+        <h1 data-i18n="author">Виктория Слесарева</h1>
         <div class="subtitle-wrap">
-          <p class="subtitle">AI-креатор для брендов · @helpintessa</p>
+          <p class="subtitle" data-i18n="subtitle">AI-креатор для брендов · @helpintessa</p>
         </div>
         <div class="body">
-          <p class="offer">Создаю авторские AI-визуалы для брендов: разрабатываю визуальные концепции и серии изображений — от виртуальной съёмки реальных изделий до художественных образов для рекламных кампаний и социальных сетей.</p>
-          <p class="bio">До старта работы в ИИ я работала 8 лет фотографом и 5 лет в инфобизнесе как smm и инфопродюсер. Поэтому я точно знаю, как создавать продающие, красивые, эстетичные изображения, в лучшем свете преподносящие ваши товары и услуги.</p>
+          <p class="offer" data-i18n="offer">Создаю авторские AI-визуалы для брендов: разрабатываю визуальные концепции и серии изображений — от виртуальной съёмки реальных изделий до художественных образов для рекламных кампаний и социальных сетей.</p>
+          <p class="bio" data-i18n="bio">До старта работы в ИИ я работала 8 лет фотографом и 5 лет в инфобизнесе как smm и инфопродюсер. Поэтому я точно знаю, как создавать продающие, красивые, эстетичные изображения, в лучшем свете преподносящие ваши товары и услуги.</p>
         </div>
         <div class="header-footer">
-          <p class="portfolio-note">На этой странице вы можете ознакомиться с частью моего портфолио.</p>
+          <p class="portfolio-note" data-i18n="portfolioNote">На этой странице вы можете ознакомиться с частью моего портфолио.</p>
         </div>
       </div>
     </div>
@@ -527,27 +610,27 @@
 
   <section id="process">
     <div class="col">
-      <h2>Как я работаю</h2>
+      <h2 data-i18n="howIWork">Как я работаю</h2>
       <ol class="steps">
         <li class="step">
           <div class="step-num">01</div>
-          <p>Обсуждаем задачу: вы показываете референсы, мы составляем ТЗ, которое понятно обеим сторонам.</p>
+          <p data-i18n="step1">Обсуждаем задачу: вы показываете референсы, мы составляем ТЗ, которое понятно обеим сторонам.</p>
         </li>
         <li class="step">
           <div class="step-num">02</div>
-          <p>Вы присылаете 2–3 фото товара в хорошем качестве и освещении.</p>
+          <p data-i18n="step2">Вы присылаете 2–3 фото товара в хорошем качестве и освещении.</p>
         </li>
         <li class="step">
           <div class="step-num">03</div>
-          <p>Вы вносите предоплату 50%.</p>
+          <p data-i18n="step3">Вы вносите предоплату 50%.</p>
         </li>
         <li class="step">
           <div class="step-num">04</div>
-          <p>Я начинаю работу, затем показываю варианты, вы утверждаете то, что вам понравилось и затем я дорабатываю выбранные.</p>
+          <p data-i18n="step4">Я начинаю работу, затем показываю варианты, вы утверждаете то, что вам понравилось и затем я дорабатываю выбранные.</p>
         </li>
         <li class="step">
           <div class="step-num">05</div>
-          <p>Сдаю работу, вы оплачиваете оставшиеся 50%.</p>
+          <p data-i18n="step5">Сдаю работу, вы оплачиваете оставшиеся 50%.</p>
         </li>
       </ol>
     </div>
@@ -555,94 +638,94 @@
 
   <section id="portfolio">
     <div class="col">
-      <h2>ПОРТФОЛИО</h2>
+      <h2 data-i18n="portfolio">ПОРТФОЛИО</h2>
 
       <article class="series">
-        <h3 class="series-title">fashion съемка в библиотеке</h3>
+        <h3 class="series-title" data-i18n="seriesLibrary">fashion съемка в библиотеке</h3>
         <div class="frames">
-          <button type="button" class="frame-btn" data-full="full/tvorcheskaya_1.jpg"><img src="portfolio_web/tvorcheskaya_1.jpg" alt="fashion съемка в библиотеке"></button>
-          <button type="button" class="frame-btn" data-full="full/tvorcheskaya_2.jpg"><img src="portfolio_web/tvorcheskaya_2.jpg" alt="fashion съемка в библиотеке"></button>
-          <button type="button" class="frame-btn" data-full="full/tvorcheskaya_3.jpg"><img src="portfolio_web/tvorcheskaya_3.jpg" alt="fashion съемка в библиотеке"></button>
+          <button type="button" class="frame-btn" data-full="full/tvorcheskaya_1.jpg"><img src="portfolio_web/tvorcheskaya_1.jpg" alt="fashion съемка в библиотеке" data-i18n-alt="seriesLibrary"></button>
+          <button type="button" class="frame-btn" data-full="full/tvorcheskaya_2.jpg"><img src="portfolio_web/tvorcheskaya_2.jpg" alt="fashion съемка в библиотеке" data-i18n-alt="seriesLibrary"></button>
+          <button type="button" class="frame-btn" data-full="full/tvorcheskaya_3.jpg"><img src="portfolio_web/tvorcheskaya_3.jpg" alt="fashion съемка в библиотеке" data-i18n-alt="seriesLibrary"></button>
         </div>
       </article>
       <article class="series">
-        <h3 class="series-title">атмосферная тематическая съемка</h3>
+        <h3 class="series-title" data-i18n="seriesAtmosphere">атмосферная тематическая съемка</h3>
         <div class="frames">
-          <button type="button" class="frame-btn" data-full="full/fantaziynaya_1.jpg"><img src="portfolio_web/fantaziynaya_1.jpg" alt="атмосферная тематическая съемка"></button>
-          <button type="button" class="frame-btn" data-full="full/fantaziynaya_2.jpg"><img src="portfolio_web/fantaziynaya_2.jpg" alt="атмосферная тематическая съемка"></button>
-          <button type="button" class="frame-btn" data-full="full/fantaziynaya_3.jpg"><img src="portfolio_web/fantaziynaya_3.jpg" alt="атмосферная тематическая съемка"></button>
+          <button type="button" class="frame-btn" data-full="full/fantaziynaya_1.jpg"><img src="portfolio_web/fantaziynaya_1.jpg" alt="атмосферная тематическая съемка" data-i18n-alt="seriesAtmosphere"></button>
+          <button type="button" class="frame-btn" data-full="full/fantaziynaya_2.jpg"><img src="portfolio_web/fantaziynaya_2.jpg" alt="атмосферная тематическая съемка" data-i18n-alt="seriesAtmosphere"></button>
+          <button type="button" class="frame-btn" data-full="full/fantaziynaya_3.jpg"><img src="portfolio_web/fantaziynaya_3.jpg" alt="атмосферная тематическая съемка" data-i18n-alt="seriesAtmosphere"></button>
         </div>
       </article>
       <article class="series">
-        <h3 class="series-title">концепт фотосессии с реальным нижним бельем</h3>
+        <h3 class="series-title" data-i18n="seriesLingerieConceptReal">концепт фотосессии с реальным нижним бельем</h3>
         <div class="frames">
-          <button type="button" class="frame-btn" data-full="full/belie-aziatka_1.jpg"><img src="portfolio_web/belie-aziatka_1.jpg" alt="концепт фотосессии с реальным нижним бельем"></button>
-          <button type="button" class="frame-btn" data-full="full/belie-aziatka_2.jpg"><img src="portfolio_web/belie-aziatka_2.jpg" alt="концепт фотосессии с реальным нижним бельем"></button>
-          <button type="button" class="frame-btn" data-full="full/belie-aziatka_3.jpg"><img src="portfolio_web/belie-aziatka_3.jpg" alt="концепт фотосессии с реальным нижним бельем"></button>
+          <button type="button" class="frame-btn" data-full="full/belie-aziatka_1.jpg"><img src="portfolio_web/belie-aziatka_1.jpg" alt="концепт фотосессии с реальным нижним бельем" data-i18n-alt="seriesLingerieConceptReal"></button>
+          <button type="button" class="frame-btn" data-full="full/belie-aziatka_2.jpg"><img src="portfolio_web/belie-aziatka_2.jpg" alt="концепт фотосессии с реальным нижним бельем" data-i18n-alt="seriesLingerieConceptReal"></button>
+          <button type="button" class="frame-btn" data-full="full/belie-aziatka_3.jpg"><img src="portfolio_web/belie-aziatka_3.jpg" alt="концепт фотосессии с реальным нижним бельем" data-i18n-alt="seriesLingerieConceptReal"></button>
         </div>
       </article>
       <article class="series">
-        <h3 class="series-title">фотосессия с реальным парфюмом и реальной одеждой</h3>
+        <h3 class="series-title" data-i18n="seriesPerfume">фотосессия с реальным парфюмом и реальной одеждой</h3>
         <div class="frames">
-          <button type="button" class="frame-btn" data-full="full/parfum_1.jpg"><img src="portfolio_web/parfum_1.jpg" alt="фотосессия с реальным парфюмом и реальной одеждой"></button>
-          <button type="button" class="frame-btn" data-full="full/parfum_2.jpg"><img src="portfolio_web/parfum_2.jpg" alt="фотосессия с реальным парфюмом и реальной одеждой"></button>
-          <button type="button" class="frame-btn" data-full="full/parfum_3.jpg"><img src="portfolio_web/parfum_3.jpg" alt="фотосессия с реальным парфюмом и реальной одеждой"></button>
+          <button type="button" class="frame-btn" data-full="full/parfum_1.jpg"><img src="portfolio_web/parfum_1.jpg" alt="фотосессия с реальным парфюмом и реальной одеждой" data-i18n-alt="seriesPerfume"></button>
+          <button type="button" class="frame-btn" data-full="full/parfum_2.jpg"><img src="portfolio_web/parfum_2.jpg" alt="фотосессия с реальным парфюмом и реальной одеждой" data-i18n-alt="seriesPerfume"></button>
+          <button type="button" class="frame-btn" data-full="full/parfum_3.jpg"><img src="portfolio_web/parfum_3.jpg" alt="фотосессия с реальным парфюмом и реальной одеждой" data-i18n-alt="seriesPerfume"></button>
         </div>
       </article>
       <article class="series">
-        <h3 class="series-title">концепт для съемки украшений</h3>
+        <h3 class="series-title" data-i18n="seriesJewelry">концепт для съемки украшений</h3>
         <div class="frames">
-          <button type="button" class="frame-btn" data-full="full/ukrasheniya_1.jpg"><img src="portfolio_web/ukrasheniya_1.jpg" alt="концепт для съемки украшений"></button>
-          <button type="button" class="frame-btn" data-full="full/ukrasheniya_2.jpg"><img src="portfolio_web/ukrasheniya_2.jpg" alt="концепт для съемки украшений"></button>
-          <button type="button" class="frame-btn" data-full="full/ukrasheniya_3.jpg"><img src="portfolio_web/ukrasheniya_3.jpg" alt="концепт для съемки украшений"></button>
+          <button type="button" class="frame-btn" data-full="full/ukrasheniya_1.jpg"><img src="portfolio_web/ukrasheniya_1.jpg" alt="концепт для съемки украшений" data-i18n-alt="seriesJewelry"></button>
+          <button type="button" class="frame-btn" data-full="full/ukrasheniya_2.jpg"><img src="portfolio_web/ukrasheniya_2.jpg" alt="концепт для съемки украшений" data-i18n-alt="seriesJewelry"></button>
+          <button type="button" class="frame-btn" data-full="full/ukrasheniya_3.jpg"><img src="portfolio_web/ukrasheniya_3.jpg" alt="концепт для съемки украшений" data-i18n-alt="seriesJewelry"></button>
         </div>
       </article>
       <article class="series">
-        <h3 class="series-title">реальные вязаные кофты ручной работы</h3>
+        <h3 class="series-title" data-i18n="seriesKnit">реальные вязаные кофты ручной работы</h3>
         <div class="frames">
-          <button type="button" class="frame-btn" data-full="full/kofty_1.jpg"><img src="portfolio_web/kofty_1.jpg" alt="реальные вязаные кофты ручной работы"></button>
-          <button type="button" class="frame-btn" data-full="full/kofty_2.jpg"><img src="portfolio_web/kofty_2.jpg" alt="реальные вязаные кофты ручной работы"></button>
-          <button type="button" class="frame-btn" data-full="full/kofty_3.jpg"><img src="portfolio_web/kofty_3.jpg" alt="реальные вязаные кофты ручной работы"></button>
+          <button type="button" class="frame-btn" data-full="full/kofty_1.jpg"><img src="portfolio_web/kofty_1.jpg" alt="реальные вязаные кофты ручной работы" data-i18n-alt="seriesKnit"></button>
+          <button type="button" class="frame-btn" data-full="full/kofty_2.jpg"><img src="portfolio_web/kofty_2.jpg" alt="реальные вязаные кофты ручной работы" data-i18n-alt="seriesKnit"></button>
+          <button type="button" class="frame-btn" data-full="full/kofty_3.jpg"><img src="portfolio_web/kofty_3.jpg" alt="реальные вязаные кофты ручной работы" data-i18n-alt="seriesKnit"></button>
         </div>
       </article>
       <article class="series">
-        <h3 class="series-title">концепт фотосессии на берегу, реальное платье и украшение на платье</h3>
+        <h3 class="series-title" data-i18n="seriesSeaside">концепт фотосессии на берегу, реальное платье и украшение на платье</h3>
         <div class="frames">
-          <button type="button" class="frame-btn" data-full="full/zheltoe_1.jpg"><img src="portfolio_web/zheltoe_1.jpg" alt="концепт фотосессии на берегу, реальное платье и украшение на платье"></button>
-          <button type="button" class="frame-btn" data-full="full/zheltoe_2.jpg"><img src="portfolio_web/zheltoe_2.jpg" alt="концепт фотосессии на берегу, реальное платье и украшение на платье"></button>
-          <button type="button" class="frame-btn" data-full="full/zheltoe_3.jpg"><img src="portfolio_web/zheltoe_3.jpg" alt="концепт фотосессии на берегу, реальное платье и украшение на платье"></button>
+          <button type="button" class="frame-btn" data-full="full/zheltoe_1.jpg"><img src="portfolio_web/zheltoe_1.jpg" alt="концепт фотосессии на берегу, реальное платье и украшение на платье" data-i18n-alt="seriesSeaside"></button>
+          <button type="button" class="frame-btn" data-full="full/zheltoe_2.jpg"><img src="portfolio_web/zheltoe_2.jpg" alt="концепт фотосессии на берегу, реальное платье и украшение на платье" data-i18n-alt="seriesSeaside"></button>
+          <button type="button" class="frame-btn" data-full="full/zheltoe_3.jpg"><img src="portfolio_web/zheltoe_3.jpg" alt="концепт фотосессии на берегу, реальное платье и украшение на платье" data-i18n-alt="seriesSeaside"></button>
         </div>
       </article>
       <article class="series">
-        <h3 class="series-title">концепт фотосессии с реальным платьем</h3>
+        <h3 class="series-title" data-i18n="seriesDress">концепт фотосессии с реальным платьем</h3>
         <div class="frames">
-          <button type="button" class="frame-btn" data-full="full/rozovoe_1.jpg"><img src="portfolio_web/rozovoe_1.jpg" alt="концепт фотосессии с реальным платьем"></button>
-          <button type="button" class="frame-btn" data-full="full/rozovoe_2.jpg"><img src="portfolio_web/rozovoe_2.jpg" alt="концепт фотосессии с реальным платьем"></button>
-          <button type="button" class="frame-btn" data-full="full/rozovoe_3.jpg"><img src="portfolio_web/rozovoe_3.jpg" alt="концепт фотосессии с реальным платьем"></button>
+          <button type="button" class="frame-btn" data-full="full/rozovoe_1.jpg"><img src="portfolio_web/rozovoe_1.jpg" alt="концепт фотосессии с реальным платьем" data-i18n-alt="seriesDress"></button>
+          <button type="button" class="frame-btn" data-full="full/rozovoe_2.jpg"><img src="portfolio_web/rozovoe_2.jpg" alt="концепт фотосессии с реальным платьем" data-i18n-alt="seriesDress"></button>
+          <button type="button" class="frame-btn" data-full="full/rozovoe_3.jpg"><img src="portfolio_web/rozovoe_3.jpg" alt="концепт фотосессии с реальным платьем" data-i18n-alt="seriesDress"></button>
         </div>
       </article>
       <article class="series">
-        <h3 class="series-title">съемка с реальным нижним бельем</h3>
+        <h3 class="series-title" data-i18n="seriesLingerieShoot">съемка с реальным нижним бельем</h3>
         <div class="frames">
-          <button type="button" class="frame-btn" data-full="full/biruzovoe_1.jpg"><img src="portfolio_web/biruzovoe_1.jpg" alt="съемка с реальным нижним бельем"></button>
-          <button type="button" class="frame-btn" data-full="full/biruzovoe_2.jpg"><img src="portfolio_web/biruzovoe_2.jpg" alt="съемка с реальным нижним бельем"></button>
-          <button type="button" class="frame-btn" data-full="full/biruzovoe_3.jpg"><img src="portfolio_web/biruzovoe_3.jpg" alt="съемка с реальным нижним бельем"></button>
+          <button type="button" class="frame-btn" data-full="full/biruzovoe_1.jpg"><img src="portfolio_web/biruzovoe_1.jpg" alt="съемка с реальным нижним бельем" data-i18n-alt="seriesLingerieShoot"></button>
+          <button type="button" class="frame-btn" data-full="full/biruzovoe_2.jpg"><img src="portfolio_web/biruzovoe_2.jpg" alt="съемка с реальным нижним бельем" data-i18n-alt="seriesLingerieShoot"></button>
+          <button type="button" class="frame-btn" data-full="full/biruzovoe_3.jpg"><img src="portfolio_web/biruzovoe_3.jpg" alt="съемка с реальным нижним бельем" data-i18n-alt="seriesLingerieShoot"></button>
         </div>
       </article>
       <article class="series">
-        <h3 class="series-title">концепт фотосессии с нижним бельем</h3>
+        <h3 class="series-title" data-i18n="seriesLingerieConcept">концепт фотосессии с нижним бельем</h3>
         <div class="frames">
-          <button type="button" class="frame-btn" data-full="full/belie-blond_1.jpg"><img src="portfolio_web/belie-blond_1.jpg" alt="концепт фотосессии с нижним бельем"></button>
-          <button type="button" class="frame-btn" data-full="full/belie-blond_2.jpg"><img src="portfolio_web/belie-blond_2.jpg" alt="концепт фотосессии с нижним бельем"></button>
-          <button type="button" class="frame-btn" data-full="full/belie-blond_3.jpg"><img src="portfolio_web/belie-blond_3.jpg" alt="концепт фотосессии с нижним бельем"></button>
+          <button type="button" class="frame-btn" data-full="full/belie-blond_1.jpg"><img src="portfolio_web/belie-blond_1.jpg" alt="концепт фотосессии с нижним бельем" data-i18n-alt="seriesLingerieConcept"></button>
+          <button type="button" class="frame-btn" data-full="full/belie-blond_2.jpg"><img src="portfolio_web/belie-blond_2.jpg" alt="концепт фотосессии с нижним бельем" data-i18n-alt="seriesLingerieConcept"></button>
+          <button type="button" class="frame-btn" data-full="full/belie-blond_3.jpg"><img src="portfolio_web/belie-blond_3.jpg" alt="концепт фотосессии с нижним бельем" data-i18n-alt="seriesLingerieConcept"></button>
         </div>
       </article>
       <article class="series">
-        <h3 class="series-title">персонажи для ai-сериалов</h3>
+        <h3 class="series-title" data-i18n="seriesCharacters">персонажи для ai-сериалов</h3>
         <div class="frames">
-          <button type="button" class="frame-btn" data-full="full/mult_1.jpg"><img src="portfolio_web/mult_1.jpg" alt="персонажи для ai-сериалов"></button>
-          <button type="button" class="frame-btn" data-full="full/mult_2.jpg"><img src="portfolio_web/mult_2.jpg" alt="персонажи для ai-сериалов"></button>
-          <button type="button" class="frame-btn" data-full="full/mult_3.jpg"><img src="portfolio_web/mult_3.jpg" alt="персонажи для ai-сериалов"></button>
+          <button type="button" class="frame-btn" data-full="full/mult_1.jpg"><img src="portfolio_web/mult_1.jpg" alt="персонажи для ai-сериалов" data-i18n-alt="seriesCharacters"></button>
+          <button type="button" class="frame-btn" data-full="full/mult_2.jpg"><img src="portfolio_web/mult_2.jpg" alt="персонажи для ai-сериалов" data-i18n-alt="seriesCharacters"></button>
+          <button type="button" class="frame-btn" data-full="full/mult_3.jpg"><img src="portfolio_web/mult_3.jpg" alt="персонажи для ai-сериалов" data-i18n-alt="seriesCharacters"></button>
         </div>
       </article>
     </div>
@@ -651,51 +734,51 @@
   <div class="closing">
     <section id="price">
       <div class="col">
-        <h2>Прайс</h2>
+        <h2 data-i18n="price">Прайс</h2>
         <table>
           <thead>
             <tr>
-              <th>Услуга</th>
-              <th>Стоимость</th>
-              <th>Срок</th>
+              <th data-i18n="colService">Услуга</th>
+              <th data-i18n="colCost">Стоимость</th>
+              <th data-i18n="colTerm">Срок</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Кадр без товара</td>
+              <td data-i18n="svcNoProduct">Кадр без товара</td>
               <td>20 € / 1 800 ₽</td>
-              <td>от 2 дней</td>
+              <td data-i18n="termFrom2">от 2 дней</td>
             </tr>
             <tr>
-              <td>Кадр с товаром</td>
+              <td data-i18n="svcWithProduct">Кадр с товаром</td>
               <td>20–50 € / 1 800–4 500 ₽</td>
-              <td>от 2 дней</td>
+              <td data-i18n="termFrom2">от 2 дней</td>
             </tr>
             <tr>
-              <td>Серия из 10 кадров</td>
-              <td>от 200 € / от 18 000 ₽</td>
-              <td>от 7 дней</td>
+              <td data-i18n="svcSeries">Серия из 10 кадров</td>
+              <td data-i18n="priceFrom200">от 200 € / от 18 000 ₽</td>
+              <td data-i18n="termFrom7">от 7 дней</td>
             </tr>
           </tbody>
         </table>
         <div class="price-notes">
-          <p>Ретушь и постобработка входят в стоимость. Работаю только по предоплате в 50%.</p>
-          <p>* Правки: один круг бесплатно (фон, свет, модель, поза); второй круг — 10 € / 900 ₽ за кадр; смена всей идеи — новый заказ.</p>
+          <p data-i18n="priceNote">Ретушь и постобработка входят в стоимость. Работаю только по предоплате в 50%.</p>
+          <p data-i18n="revisions">* Правки: один круг бесплатно (фон, свет, модель, поза); второй круг — 10 € / 900 ₽ за кадр; смена всей идеи — новый заказ.</p>
         </div>
       </div>
     </section>
 
     <section id="request">
       <div class="col">
-        <p class="cta">Чтобы обсудить ваш проект, напишите мне</p>
+        <p class="cta" data-i18n="cta">Чтобы обсудить ваш проект, напишите мне</p>
         <div class="buttons">
           <a class="btn" href="https://instagram.com/helpintessa" target="_blank" rel="noopener">Instagram</a>
           <a class="btn" href="https://t.me/helpintessa" target="_blank" rel="noopener">Telegram</a>
-          <a class="btn" href="https://t.me/helpintessa_ai" target="_blank" rel="noopener">TG-канал</a>
+          <a class="btn" href="https://t.me/helpintessa_ai" target="_blank" rel="noopener" data-i18n="tgChannel">TG-канал</a>
         </div>
         <div class="legal">
-          <p>ИП на НПД Слесарева Виктория Вадимовна</p>
-          <p>ИНН: 222175145376</p>
+          <p data-i18n="legalName">ИП на НПД Слесарева Виктория Вадимовна</p>
+          <p data-i18n="inn">ИНН: 222175145376</p>
         </div>
       </div>
     </section>
@@ -704,6 +787,157 @@
   <div id="lightbox" hidden>
     <img alt="">
   </div>
+
+
+  <script>
+    (function () {
+      var I18N = {
+        ru: {
+          title: "Виктория Слесарева — AI-креатор для брендов",
+          desc: "Виктория Слесарева — AI-креатор для брендов. Авторские AI-визуалы: виртуальная съёмка реальных изделий, концепции и серии изображений для рекламы и социальных сетей.",
+          author: "Виктория Слесарева",
+          subtitle: "AI-креатор для брендов · @helpintessa",
+          offer: "Создаю авторские AI-визуалы для брендов: разрабатываю визуальные концепции и серии изображений — от виртуальной съёмки реальных изделий до художественных образов для рекламных кампаний и социальных сетей.",
+          bio: "До старта работы в ИИ я работала 8 лет фотографом и 5 лет в инфобизнесе как smm и инфопродюсер. Поэтому я точно знаю, как создавать продающие, красивые, эстетичные изображения, в лучшем свете преподносящие ваши товары и услуги.",
+          portfolioNote: "На этой странице вы можете ознакомиться с частью моего портфолио.",
+          howIWork: "Как я работаю",
+          step1: "Обсуждаем задачу: вы показываете референсы, мы составляем ТЗ, которое понятно обеим сторонам.",
+          step2: "Вы присылаете 2–3 фото товара в хорошем качестве и освещении.",
+          step3: "Вы вносите предоплату 50%.",
+          step4: "Я начинаю работу, затем показываю варианты, вы утверждаете то, что вам понравилось и затем я дорабатываю выбранные.",
+          step5: "Сдаю работу, вы оплачиваете оставшиеся 50%.",
+          portfolio: "ПОРТФОЛИО",
+          seriesLibrary: "fashion съемка в библиотеке",
+          seriesAtmosphere: "атмосферная тематическая съемка",
+          seriesLingerieConceptReal: "концепт фотосессии с реальным нижним бельем",
+          seriesPerfume: "фотосессия с реальным парфюмом и реальной одеждой",
+          seriesJewelry: "концепт для съемки украшений",
+          seriesKnit: "реальные вязаные кофты ручной работы",
+          seriesSeaside: "концепт фотосессии на берегу, реальное платье и украшение на платье",
+          seriesDress: "концепт фотосессии с реальным платьем",
+          seriesLingerieShoot: "съемка с реальным нижним бельем",
+          seriesLingerieConcept: "концепт фотосессии с нижним бельем",
+          seriesCharacters: "персонажи для ai-сериалов",
+          price: "Прайс",
+          colService: "Услуга",
+          colCost: "Стоимость",
+          colTerm: "Срок",
+          svcNoProduct: "Кадр без товара",
+          svcWithProduct: "Кадр с товаром",
+          svcSeries: "Серия из 10 кадров",
+          termFrom2: "от 2 дней",
+          termFrom7: "от 7 дней",
+          priceFrom200: "от 200 € / от 18 000 ₽",
+          priceNote: "Ретушь и постобработка входят в стоимость. Работаю только по предоплате в 50%.",
+          revisions: "* Правки: один круг бесплатно (фон, свет, модель, поза); второй круг — 10 € / 900 ₽ за кадр; смена всей идеи — новый заказ.",
+          cta: "Чтобы обсудить ваш проект, напишите мне",
+          tgChannel: "TG-канал",
+          legalName: "ИП на НПД Слесарева Виктория Вадимовна",
+          inn: "ИНН: 222175145376",
+          langLabel: "Язык"
+        },
+        en: {
+          title: "Viktoriia Slesareva — AI creator for brands",
+          desc: "Viktoriia Slesareva — AI creator for brands. Original AI visuals: virtual shoots of real products, concepts and image series for advertising and social media.",
+          author: "Viktoriia Slesareva",
+          subtitle: "AI creator for brands · @helpintessa",
+          offer: "I create original AI visuals for brands: visual concepts and image series — from virtual shoots of real products to artistic images for ad campaigns and social media.",
+          bio: "Before I started working with AI, I spent 8 years as a photographer and 5 years in the info-business as an SMM specialist and info producer. That’s why I know exactly how to create selling, beautiful, aesthetic images that show your products and services in their best light.",
+          portfolioNote: "Here you can see a selection from my portfolio.",
+          howIWork: "How I work",
+          step1: "We discuss the task: you share references, and we put together a brief that is clear to both of us.",
+          step2: "You send 2–3 photos of the product, well lit and in good quality.",
+          step3: "You pay 50% upfront.",
+          step4: "I start work, then show you options; you approve what you like, and I refine the selected ones.",
+          step5: "I deliver the work, and you pay the remaining 50%.",
+          portfolio: "PORTFOLIO",
+          seriesLibrary: "Fashion shoot in a library",
+          seriesAtmosphere: "Atmospheric themed shoot",
+          seriesLingerieConceptReal: "Photoshoot concept with real lingerie",
+          seriesPerfume: "Photoshoot with real perfume and real clothing",
+          seriesJewelry: "Jewelry shoot concept",
+          seriesKnit: "Real hand-knit sweaters",
+          seriesSeaside: "Seaside photoshoot concept, with a real dress and jewelry on the dress",
+          seriesDress: "Photoshoot concept with a real dress",
+          seriesLingerieShoot: "Shoot with real lingerie",
+          seriesLingerieConcept: "Lingerie photoshoot concept",
+          seriesCharacters: "Characters for AI series",
+          price: "Pricing",
+          colService: "Service",
+          colCost: "Price",
+          colTerm: "Turnaround",
+          svcNoProduct: "Frame without a product",
+          svcWithProduct: "Frame with a product",
+          svcSeries: "Series of 10 frames",
+          termFrom2: "from 2 days",
+          termFrom7: "from 7 days",
+          priceFrom200: "from 200 € / from 18 000 ₽",
+          priceNote: "Retouching and post-production are included. I only work with a 50% upfront payment.",
+          revisions: "* Revisions: one round free (background, lighting, model, pose); second round — 10 € / 900 ₽ per frame; a complete change of idea is a new order.",
+          cta: "To discuss your project, write to me",
+          tgChannel: "Telegram channel",
+          legalName: "Sole proprietor (NPD): Слесарева Виктория Вадимовна",
+          inn: "INN: 222175145376",
+          langLabel: "Language"
+        }
+      };
+
+      function currentLang() {
+        return document.documentElement.getAttribute("data-lang") === "en" ? "en" : "ru";
+      }
+
+      function applyLang(lang) {
+        if (lang !== "en" && lang !== "ru") lang = "ru";
+        var t = I18N[lang];
+        document.documentElement.lang = lang;
+        document.documentElement.setAttribute("data-lang", lang);
+
+        document.title = t.title;
+        var meta = document.querySelector('meta[name="description"]');
+        if (meta) meta.setAttribute("content", t.desc);
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n");
+          if (Object.prototype.hasOwnProperty.call(t, key)) el.textContent = t[key];
+        });
+        document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n-alt");
+          if (Object.prototype.hasOwnProperty.call(t, key)) el.setAttribute("alt", t[key]);
+        });
+
+        var box = document.getElementById("lightbox");
+        if (box && box.classList.contains("is-open")) {
+          var img = box.querySelector("img");
+          if (img && img.alt) {
+            // Keep lightbox alt in sync if it matches a series/author string.
+            var ru = I18N.ru, en = I18N.en;
+            Object.keys(ru).forEach(function (key) {
+              if (img.alt === ru[key] || img.alt === en[key]) img.alt = t[key] || img.alt;
+            });
+          }
+        }
+
+        document.querySelectorAll(".lang-switch [data-lang]").forEach(function (btn) {
+          var on = btn.getAttribute("data-lang") === lang;
+          btn.classList.toggle("is-active", on);
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        var nav = document.querySelector(".lang-switch");
+        if (nav) nav.setAttribute("aria-label", t.langLabel);
+
+        try { localStorage.setItem("helpintessa-lang", lang); } catch (e) {}
+        document.documentElement.classList.remove("lang-pending");
+      }
+
+      document.querySelectorAll(".lang-switch [data-lang]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyLang(btn.getAttribute("data-lang"));
+        });
+      });
+
+      applyLang(currentLang());
+    })();
+  </script>
 
   <script>
     (function () {
